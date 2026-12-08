@@ -75,7 +75,7 @@ object OnlineIrRepository {
 
     private fun parseFlipperIrFile(content: String): List<OnlineIrButton> {
         val buttons = ArrayList<OnlineIrButton>()
-        val blocks = content.split(Regex("\r?\n#\s*\r?\n"))
+        val blocks = content.split(Regex("""\r?\n#\s*\r?\n"""))
         for (block in blocks) {
             var name = ""
             var type = ""
@@ -101,13 +101,13 @@ object OnlineIrRepository {
             if (name.isBlank()) continue
 
             if (type == "raw" && rawData.isNotBlank()) {
-                val pattern = rawData.split(Regex("\s+")).mapNotNull { it.toIntOrNull() }.toIntArray()
+                val pattern = rawData.split(Regex("""\s+""")).mapNotNull { it.toIntOrNull() }.toIntArray()
                 if (pattern.isNotEmpty()) {
                     buttons.add(OnlineIrButton(name = name, frequency = freq, pattern = pattern))
                 }
             } else if (type == "parsed" && protocol.startsWith("NEC", ignoreCase = true)) {
-                val addrBytes = address.split(Regex("\s+")).mapNotNull { it.toIntOrNull(16) }
-                val cmdBytes = command.split(Regex("\s+")).mapNotNull { it.toIntOrNull(16) }
+                val addrBytes = address.split(Regex("""\s+""")).mapNotNull { it.toIntOrNull(16) }
+                val cmdBytes = command.split(Regex("""\s+""")).mapNotNull { it.toIntOrNull(16) }
                 if (addrBytes.isNotEmpty() && cmdBytes.isNotEmpty()) {
                     val addr0 = addrBytes[0]
                     val addr1 = if (addrBytes.size > 1 && protocol.equals("NECext", ignoreCase = true)) addrBytes[1] else addr0.inv() and 0xFF
@@ -117,8 +117,8 @@ object OnlineIrRepository {
                     buttons.add(OnlineIrButton(name = name, frequency = 38000, pattern = pattern))
                 }
             } else if (type == "parsed" && protocol.equals("Samsung32", ignoreCase = true)) {
-                val addrBytes = address.split(Regex("\s+")).mapNotNull { it.toIntOrNull(16) }
-                val cmdBytes = command.split(Regex("\s+")).mapNotNull { it.toIntOrNull(16) }
+                val addrBytes = address.split(Regex("""\s+""")).mapNotNull { it.toIntOrNull(16) }
+                val cmdBytes = command.split(Regex("""\s+""")).mapNotNull { it.toIntOrNull(16) }
                 if (addrBytes.isNotEmpty() && cmdBytes.isNotEmpty()) {
                     val a = addrBytes[0]
                     val c = cmdBytes[0]
