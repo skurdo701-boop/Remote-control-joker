@@ -12,6 +12,14 @@
     <string name="select_brand">کۆمپانیا هەڵبژێرە</string>
     <string name="auto_match_title">تاقیکردنەوەی مارکە نەناسراوەکان</string>
     <string name="auto_match_sub">تاقیکردنەوەی کۆدە سەرەکییەکان بۆ سپلیتە ناوخۆییەکان</string>
+    <string name="online_search_btn">گەڕان لە ئینتەرنێت بۆ ناوی ئامێر</string>
+    <string name="online_search_sub">ناوی هەر مارکەیەک بنووسە بۆ دۆزینەوەی کۆدەکانی</string>
+    <string name="online_search_hint">ناوی مارکە بە ئینگلیزی بنووسە (وەک Gree, Aux)...</string>
+    <string name="search">گەڕان</string>
+    <string name="searching_online">گەڕان لە بنکەدراوەی سەرهێڵ...</string>
+    <string name="no_online_results">هیچ ئەنجامێک نەدۆزرایەوە. ناوێکی تر تاقیبکەرەوە.</string>
+    <string name="online_error">کێشە لە هێڵی ئینتەرنێتدا هەیە.</string>
+    <string name="loading_remote">بارکردنی دوگمەکانی کۆنترۆڵ...</string>
     <string name="test_power">ناردنی ئاماژەی تاقیکردنەوە</string>
     <string name="did_it_work">ئایا ئامێرەکە وەڵامی دایەوە؟</string>
     <string name="yes_save">بەڵێ، پاشەکەوتی بکە</string>

@@ -12,6 +12,14 @@
     <string name="select_brand">Marke wählen</string>
     <string name="auto_match_title">Tester für unbekannte Marken</string>
     <string name="auto_match_sub">OEM-Protokolle für lokale Klimaanlagen testen</string>
+    <string name="online_search_btn">Online-IR-Datenbank durchsuchen</string>
+    <string name="online_search_sub">Marke oder Modell eingeben, um IR-Codes zu finden</string>
+    <string name="online_search_hint">Marke oder Modell (z. B. Gree, Aux)...</string>
+    <string name="search">Suchen</string>
+    <string name="searching_online">Online-IR-Datenbank wird durchsucht...</string>
+    <string name="no_online_results">Keine passenden Modelle gefunden.</string>
+    <string name="online_error">Internetverbindungsfehler.</string>
+    <string name="loading_remote">Tasten werden geladen...</string>
     <string name="test_power">Testsignal senden</string>
     <string name="did_it_work">Hat das Gerät reagiert?</string>
     <string name="yes_save">Ja, speichern</string>

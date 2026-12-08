@@ -36,6 +36,7 @@ import androidx.compose.ui.unit.sp
 import androidx.core.os.LocaleListCompat
 import com.remote.universal.ir.*
 import com.remote.universal.ui.theme.UniversalRemoteTheme
+import kotlinx.coroutines.launch
 import java.util.UUID
 
 data class AppLanguage(val tag: String, val nativeName: String)
@@ -52,6 +53,8 @@ sealed interface Screen {
     data object Home : Screen
     data class Brands(val category: DeviceCategory) : Screen
     data object AcAutoMatch : Screen
+    data object OnlineSearch : Screen
+    data class OnlineRemote(val entry: OnlineIrEntry) : Screen
     data class AcRemote(val title: String, val protocol: AcProtocol) : Screen
     data class NecRemote(val title: String, val category: DeviceCategory, val address: Int) : Screen
 }
@@ -82,6 +85,8 @@ fun UniversalRemoteApp() {
         is Screen.Home -> stringResource(R.string.app_name)
         is Screen.Brands -> categoryLabel(s.category)
         is Screen.AcAutoMatch -> stringResource(R.string.auto_match_title)
+        is Screen.OnlineSearch -> stringResource(R.string.online_search_btn)
+        is Screen.OnlineRemote -> s.entry.displayName
         is Screen.AcRemote -> s.title
         is Screen.NecRemote -> s.title
     }
@@ -97,6 +102,7 @@ fun UniversalRemoteApp() {
                                 is Screen.AcRemote -> Screen.Brands(DeviceCategory.AC)
                                 is Screen.NecRemote -> Screen.Brands(s.category)
                                 is Screen.AcAutoMatch -> Screen.Brands(DeviceCategory.AC)
+                                is Screen.OnlineRemote -> Screen.OnlineSearch
                                 else -> Screen.Home
                             }
                         }) {
@@ -135,6 +141,7 @@ fun UniversalRemoteApp() {
                 is Screen.Home -> HomeScreen(
                     hasIr = hasIr,
                     savedDevices = savedDevices,
+                    onOnlineSearchClick = { currentScreen = Screen.OnlineSearch },
                     onCategoryClick = { currentScreen = Screen.Brands(it) },
                     onSavedClick = { dev ->
                         currentScreen = if (dev.category == DeviceCategory.AC && dev.acProtocol != null) {
@@ -147,6 +154,13 @@ fun UniversalRemoteApp() {
                         savedDevices = savedDevices.filterNot { it.id == dev.id }
                         persistSavedDevices(context, savedDevices)
                     }
+                )
+                is Screen.OnlineSearch -> OnlineSearchScreen(
+                    onSelectEntry = { currentScreen = Screen.OnlineRemote(it) }
+                )
+                is Screen.OnlineRemote -> OnlineRemoteScreen(
+                    ir = ir,
+                    entry = s.entry
                 )
                 is Screen.Brands -> BrandsScreen(
                     category = s.category,
@@ -185,6 +199,7 @@ fun UniversalRemoteApp() {
 private fun HomeScreen(
     hasIr: Boolean,
     savedDevices: List<SavedDevice>,
+    onOnlineSearchClick: () -> Unit,
     onCategoryClick: (DeviceCategory) -> Unit,
     onSavedClick: (SavedDevice) -> Unit,
     onDeleteSaved: (SavedDevice) -> Unit
@@ -204,6 +219,33 @@ private fun HomeScreen(
             }
         )
 
+        Spacer(modifier = Modifier.height(12.dp))
+        Card(
+            modifier = Modifier.fillMaxWidth().clickable { onOnlineSearchClick() },
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primary)
+        ) {
+            Row(
+                modifier = Modifier.padding(16.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Icon(Icons.Default.Search, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimary)
+                Spacer(modifier = Modifier.width(12.dp))
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = stringResource(R.string.online_search_btn),
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onPrimary
+                    )
+                    Text(
+                        text = stringResource(R.string.online_search_sub),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.85f)
+                    )
+                }
+                Icon(Icons.Default.Public, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimary)
+            }
+        }
+
         if (savedDevices.isNotEmpty()) {
             Spacer(modifier = Modifier.height(16.dp))
             Text(
@@ -214,9 +256,7 @@ private fun HomeScreen(
             Spacer(modifier = Modifier.height(8.dp))
             LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 items(savedDevices, key = { it.id }) { dev ->
-                    ElevatedCard(
-                        modifier = Modifier.clickable { onSavedClick(dev) }
-                    ) {
+                    ElevatedCard(modifier = Modifier.clickable { onSavedClick(dev) }) {
                         Row(
                             modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
                             verticalAlignment = Alignment.CenterVertically
@@ -245,12 +285,7 @@ private fun HomeScreen(
         )
         Spacer(modifier = Modifier.height(12.dp))
 
-        val categories = listOf(
-            DeviceCategory.AC,
-            DeviceCategory.TV,
-            DeviceCategory.RECEIVER,
-            DeviceCategory.FAN
-        )
+        val categories = listOf(DeviceCategory.AC, DeviceCategory.TV, DeviceCategory.RECEIVER, DeviceCategory.FAN)
         LazyVerticalGrid(
             columns = GridCells.Fixed(2),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -258,10 +293,7 @@ private fun HomeScreen(
         ) {
             items(categories) { cat ->
                 Card(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(130.dp)
-                        .clickable { onCategoryClick(cat) },
+                    modifier = Modifier.fillMaxWidth().height(125.dp).clickable { onCategoryClick(cat) },
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
                 ) {
                     Column(
@@ -272,7 +304,7 @@ private fun HomeScreen(
                         Icon(
                             imageVector = categoryIcon(cat),
                             contentDescription = null,
-                            modifier = Modifier.size(40.dp),
+                            modifier = Modifier.size(38.dp),
                             tint = MaterialTheme.colorScheme.onPrimaryContainer
                         )
                         Spacer(modifier = Modifier.height(10.dp))
@@ -282,6 +314,167 @@ private fun HomeScreen(
                             textAlign = TextAlign.Center,
                             color = MaterialTheme.colorScheme.onPrimaryContainer
                         )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun OnlineSearchScreen(
+    onSelectEntry: (OnlineIrEntry) -> Unit
+) {
+    var query by remember { mutableStateOf("") }
+    var isLoading by remember { mutableStateOf(false) }
+    var errorMsg by remember { mutableStateOf<String?>(null) }
+    var results by remember { mutableStateOf<List<OnlineIrEntry>>(emptyList()) }
+    var searchedOnce by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+    val errorText = stringResource(R.string.online_error)
+
+    Column(modifier = Modifier.fillMaxSize().padding(16.dp)) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            OutlinedTextField(
+                value = query,
+                onValueChange = { query = it },
+                placeholder = { Text(stringResource(R.string.online_search_hint)) },
+                singleLine = true,
+                modifier = Modifier.weight(1f)
+            )
+            Button(
+                onClick = {
+                    if (query.isBlank()) return@Button
+                    scope.launch {
+                        isLoading = true
+                        errorMsg = null
+                        searchedOnce = true
+                        try {
+                            results = OnlineIrRepository.searchIrFiles(query)
+                        } catch (_: Exception) {
+                            errorMsg = errorText
+                        } finally {
+                            isLoading = false
+                        }
+                    }
+                },
+                enabled = !isLoading
+            ) {
+                Text(stringResource(R.string.search))
+            }
+        }
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        when {
+            isLoading -> {
+                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        CircularProgressIndicator()
+                        Spacer(modifier = Modifier.height(12.dp))
+                        Text(stringResource(R.string.searching_online))
+                    }
+                }
+            }
+            errorMsg != null -> {
+                Text(errorMsg ?: "", color = MaterialTheme.colorScheme.error)
+            }
+            searchedOnce && results.isEmpty() -> {
+                Text(
+                    text = stringResource(R.string.no_online_results),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            else -> {
+                LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    items(results, key = { it.path }) { item ->
+                        ElevatedCard(
+                            modifier = Modifier.fillMaxWidth().clickable { onSelectEntry(item) }
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(14.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Icon(Icons.Default.SettingsRemote, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                                Spacer(modifier = Modifier.width(12.dp))
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(item.displayName, fontWeight = FontWeight.SemiBold)
+                                    Text(
+                                        text = item.categoryHint,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                                Icon(Icons.Default.ChevronRight, contentDescription = null)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun OnlineRemoteScreen(ir: IrTransmitter, entry: OnlineIrEntry) {
+    var buttons by remember { mutableStateOf<List<OnlineIrButton>>(emptyList()) }
+    var isLoading by remember { mutableStateOf(true) }
+    var errorMsg by remember { mutableStateOf<String?>(null) }
+    val context = LocalContext.current
+    val haptic = LocalHapticFeedback.current
+    val errorText = stringResource(R.string.online_error)
+
+    LaunchedEffect(entry.path) {
+        isLoading = true
+        errorMsg = null
+        try {
+            buttons = OnlineIrRepository.fetchRemoteButtons(entry.path)
+        } catch (_: Exception) {
+            errorMsg = errorText
+        } finally {
+            isLoading = false
+        }
+    }
+
+    when {
+        isLoading -> {
+            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    CircularProgressIndicator()
+                    Spacer(modifier = Modifier.height(12.dp))
+                    Text(stringResource(R.string.loading_remote))
+                }
+            }
+        }
+        errorMsg != null -> {
+            Box(modifier = Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
+                Text(errorMsg ?: "", color = MaterialTheme.colorScheme.error)
+            }
+        }
+        else -> {
+            LazyVerticalGrid(
+                columns = GridCells.Fixed(2),
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(16.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                items(buttons) { btn ->
+                    FilledTonalButton(
+                        onClick = {
+                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                            val ok = ir.sendRawPattern(btn.frequency, btn.pattern)
+                            if (!ok) {
+                                Toast.makeText(context, R.string.ir_missing, Toast.LENGTH_SHORT).show()
+                            }
+                        },
+                        modifier = Modifier.fillMaxWidth().height(56.dp)
+                    ) {
+                        Text(btn.name, textAlign = TextAlign.Center)
                     }
                 }
             }

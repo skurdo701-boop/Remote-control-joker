@@ -12,6 +12,14 @@
     <string name="select_brand">اختر الشركة المصنعة</string>
     <string name="auto_match_title">اختبار الماركات غير المعروفة والمحلية</string>
     <string name="auto_match_sub">تجربة شرائح التشغيل الأساسية للمكيفات غير المشهورة</string>
+    <string name="online_search_btn">البحث في الإنترنت عن اسم المنتج</string>
+    <string name="online_search_sub">اكتب اسم أي ماركة أو موديل ليجلب التطبيق تردداته تلقائياً</string>
+    <string name="online_search_hint">اكتب اسم الماركة بالإنجليزية (مثل Gree, Aux, Beko)...</string>
+    <string name="search">بحث</string>
+    <string name="searching_online">جارٍ البحث في قاعدة البيانات السحابية...</string>
+    <string name="no_online_results">لم يتم العثور على نتائج مطابقة. جرّب اسماً آخر أو الاختبار التلقائي.</string>
+    <string name="online_error">تعذر الاتصال بالإنترنت. تحقق من الشبكة.</string>
+    <string name="loading_remote">جارٍ تحميل أزرار الريموت...</string>
     <string name="test_power">إرسال إشارة تجربة</string>
     <string name="did_it_work">هل استجاب الجهاز؟</string>
     <string name="yes_save">نعم، احفظ الريموت</string>

@@ -12,6 +12,14 @@
     <string name="select_brand">Choisir une marque</string>
     <string name="auto_match_title">Testeur de marques inconnues</string>
     <string name="auto_match_sub">Tester les protocoles OEM pour les climatiseurs locaux</string>
+    <string name="online_search_btn">Rechercher en ligne par nom</string>
+    <string name="online_search_sub">Tapez une marque ou un modèle pour trouver ses codes IR</string>
+    <string name="online_search_hint">Marque ou modèle (ex. Gree, Aux, Beko)...</string>
+    <string name="search">Rechercher</string>
+    <string name="searching_online">Recherche dans la base IR en ligne...</string>
+    <string name="no_online_results">Aucun modèle trouvé. Essayez un autre nom.</string>
+    <string name="online_error">Erreur de connexion Internet.</string>
+    <string name="loading_remote">Chargement des boutons...</string>
     <string name="test_power">Envoyer un signal test</string>
     <string name="did_it_work">L\'appareil a-t-il réagi ?</string>
     <string name="yes_save">Oui, enregistrer</string>

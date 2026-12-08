@@ -9,6 +9,13 @@ class IrTransmitter(context: Context) {
 
     fun hasIrEmitter(): Boolean = irManager?.hasIrEmitter() == true
 
+    fun sendRawPattern(frequency: Int, pattern: IntArray): Boolean {
+        val manager = irManager ?: return false
+        if (!manager.hasIrEmitter()) return false
+        manager.transmit(frequency, pattern)
+        return true
+    }
+
     fun sendNecCommand(address: Int, command: Int): Boolean {
         val manager = irManager ?: return false
         if (!manager.hasIrEmitter()) return false

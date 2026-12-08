@@ -34,6 +34,18 @@ data class SavedDevice(
     val necAddress: Int
 )
 
+data class OnlineIrEntry(
+    val path: String,
+    val displayName: String,
+    val categoryHint: String
+)
+
+data class OnlineIrButton(
+    val name: String,
+    val frequency: Int,
+    val pattern: IntArray
+)
+
 object RemoteCatalog {
     val acBrands = listOf(
         BrandProfile("ac_gree", "Gree (گري)", DeviceCategory.AC, AcProtocol.GREE),
