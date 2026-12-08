@@ -13,7 +13,7 @@
     <string name="auto_match_title">Testeur de marques inconnues</string>
     <string name="auto_match_sub">Tester les protocoles OEM pour les climatiseurs locaux</string>
     <string name="test_power">Envoyer un signal test</string>
-    <string name="did_it_work">L'appareil a-t-il réagi ?</string>
+    <string name="did_it_work">L\'appareil a-t-il réagi ?</string>
     <string name="yes_save">Oui, enregistrer</string>
     <string name="no_next">Non, suivant</string>
     <string name="device_name_hint">Nom (ex. Clim Salon)</string>
