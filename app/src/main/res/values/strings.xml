@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Smart Remote</string>
+    <string name="ir_ready">IR Blaster Ready</string>
+    <string name="ir_missing">No IR Blaster on this phone</string>
+    <string name="saved_devices">My Saved Devices</string>
+    <string name="categories">Device Categories</string>
+    <string name="cat_ac">Air Conditioners</string>
+    <string name="cat_tv">Televisions</string>
+    <string name="cat_receiver">Satellite Receivers</string>
+    <string name="cat_fan">Fans</string>
+    <string name="select_brand">Select Brand</string>
+    <string name="auto_match_title">Unknown / Local Brand Tester</string>
+    <string name="auto_match_sub">Test core OEM chipsets for unbranded or local split ACs</string>
+    <string name="test_power">Send Test Signal</string>
+    <string name="did_it_work">Did your device respond?</string>
+    <string name="yes_save">Yes, Save Remote</string>
+    <string name="no_next">No, Try Next</string>
+    <string name="device_name_hint">Device name (e.g. Living Room AC)</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="power">Power</string>
+    <string name="mode">Mode</string>
+    <string name="fan">Fan</string>
+    <string name="swing">Swing</string>
+    <string name="cool">Cool</string>
+    <string name="heat">Heat</string>
+    <string name="dry">Dry</string>
+    <string name="auto">Auto</string>
+    <string name="vol">VOL</string>
+    <string name="ch">CH</string>
+    <string name="mute">Mute</string>
+    <string name="language_menu">Language</string>
+    <string name="signal_sent">Signal sent</string>
+    <string name="back">Back</string>
+    <string name="delete_device">Delete</string>
+    <string name="profile_label">Protocol %1$d of %2$d: %3$s</string>
+</resources>

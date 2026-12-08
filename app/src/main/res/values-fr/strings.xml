@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Télécommande Universelle</string>
+    <string name="ir_ready">Émetteur IR prêt</string>
+    <string name="ir_missing">Aucun émetteur IR détecté</string>
+    <string name="saved_devices">Mes appareils enregistrés</string>
+    <string name="categories">Catégories</string>
+    <string name="cat_ac">Climatiseurs</string>
+    <string name="cat_tv">Téléviseurs</string>
+    <string name="cat_receiver">Récepteurs Satellite</string>
+    <string name="cat_fan">Ventilateurs</string>
+    <string name="select_brand">Choisir une marque</string>
+    <string name="auto_match_title">Testeur de marques inconnues</string>
+    <string name="auto_match_sub">Tester les protocoles OEM pour les climatiseurs locaux</string>
+    <string name="test_power">Envoyer un signal test</string>
+    <string name="did_it_work">L'appareil a-t-il réagi ?</string>
+    <string name="yes_save">Oui, enregistrer</string>
+    <string name="no_next">Non, suivant</string>
+    <string name="device_name_hint">Nom (ex. Clim Salon)</string>
+    <string name="save">Enregistrer</string>
+    <string name="cancel">Annuler</string>
+    <string name="power">Marche / Arrêt</string>
+    <string name="mode">Mode</string>
+    <string name="fan">Ventilation</string>
+    <string name="swing">Oscillation</string>
+    <string name="cool">Froid</string>
+    <string name="heat">Chaud</string>
+    <string name="dry">Déshum.</string>
+    <string name="auto">Auto</string>
+    <string name="vol">VOL</string>
+    <string name="ch">CH</string>
+    <string name="mute">Muet</string>
+    <string name="language_menu">Langue</string>
+    <string name="signal_sent">Signal envoyé</string>
+    <string name="back">Retour</string>
+    <string name="delete_device">Supprimer</string>
+    <string name="profile_label">Protocole %1$d sur %2$d : %3$s</string>
+</resources>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">کۆنترۆڵی گشتگیر</string>
+    <string name="ir_ready">نێردەری تیشک (IR) ئامادەیە</string>
+    <string name="ir_missing">مۆبایلەکە تیشکی IRی تێدا نییە</string>
+    <string name="saved_devices">ئامێرە پاشەکەوتکراوەکانم</string>
+    <string name="categories">پۆلی ئامێرەکان</string>
+    <string name="cat_ac">سپلیت و فێنککەرەوەکان</string>
+    <string name="cat_tv">تەلەفزیۆنەکان</string>
+    <string name="cat_receiver">ڕیسێڤەر و سەتەلایت</string>
+    <string name="cat_fan">پانکەکان</string>
+    <string name="select_brand">کۆمپانیا هەڵبژێرە</string>
+    <string name="auto_match_title">تاقیکردنەوەی مارکە نەناسراوەکان</string>
+    <string name="auto_match_sub">تاقیکردنەوەی کۆدە سەرەکییەکان بۆ سپلیتە ناوخۆییەکان</string>
+    <string name="test_power">ناردنی ئاماژەی تاقیکردنەوە</string>
+    <string name="did_it_work">ئایا ئامێرەکە وەڵامی دایەوە؟</string>
+    <string name="yes_save">بەڵێ، پاشەکەوتی بکە</string>
+    <string name="no_next">نەخێر، داهاتوو تاقیبکەرەوە</string>
+    <string name="device_name_hint">ناوی ئامێر (بۆ نموونە: سپلیتی هۆڵ)</string>
+    <string name="save">پاشەکەوتکردن</string>
+    <string name="cancel">پاشگەزبوونەوە</string>
+    <string name="power">کارپێکردن / کوژاندنەوە</string>
+    <string name="mode">دۆخ</string>
+    <string name="fan">پانکە</string>
+    <string name="swing">جووڵە</string>
+    <string name="cool">سارد</string>
+    <string name="heat">گەرم</string>
+    <string name="dry">وشک</string>
+    <string name="auto">خۆکار</string>
+    <string name="vol">دەنگ</string>
+    <string name="ch">کەناڵ</string>
+    <string name="mute">بێدەنگ</string>
+    <string name="language_menu">زمان</string>
+    <string name="signal_sent">ئاماژە نێردرا</string>
+    <string name="back">گەڕانەوە</string>
+    <string name="delete_device">سڕینەوە</string>
+    <string name="profile_label">پرۆتۆکۆلی %1$d لە %2$d: %3$s</string>
+</resources>

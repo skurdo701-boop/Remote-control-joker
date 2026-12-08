@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">الريموت الشامل</string>
+    <string name="ir_ready">مرسل الأشعة (IR) جاهز</string>
+    <string name="ir_missing">الهاتف لا يحتوي على مرسل IR</string>
+    <string name="saved_devices">أجهزتي المحفوظة</string>
+    <string name="categories">أصناف الأجهزة</string>
+    <string name="cat_ac">أجهزة التكييف (السبلت)</string>
+    <string name="cat_tv">التلفزيونات</string>
+    <string name="cat_receiver">أجهزة الاستقبال (الستلايت)</string>
+    <string name="cat_fan">المراوح</string>
+    <string name="select_brand">اختر الشركة المصنعة</string>
+    <string name="auto_match_title">اختبار الماركات غير المعروفة والمحلية</string>
+    <string name="auto_match_sub">تجربة شرائح التشغيل الأساسية للمكيفات غير المشهورة</string>
+    <string name="test_power">إرسال إشارة تجربة</string>
+    <string name="did_it_work">هل استجاب الجهاز؟</string>
+    <string name="yes_save">نعم، احفظ الريموت</string>
+    <string name="no_next">لا، جرّب التالي</string>
+    <string name="device_name_hint">اسم الجهاز (مثلاً: سبلت الصالة)</string>
+    <string name="save">حفظ</string>
+    <string name="cancel">إلغاء</string>
+    <string name="power">تشغيل / إيقاف</string>
+    <string name="mode">الوضع</string>
+    <string name="fan">المروحة</string>
+    <string name="swing">التأرجح</string>
+    <string name="cool">تبريد</string>
+    <string name="heat">تدفئة</string>
+    <string name="dry">تجفيف</string>
+    <string name="auto">تلقائي</string>
+    <string name="vol">الصوت</string>
+    <string name="ch">القنوات</string>
+    <string name="mute">كتم</string>
+    <string name="language_menu">اللغة</string>
+    <string name="signal_sent">تم إرسال الإشارة</string>
+    <string name="back">رجوع</string>
+    <string name="delete_device">حذف</string>
+    <string name="profile_label">البروتوكول %1$d من %2$d: %3$s</string>
+</resources>
