@@ -5,9 +5,11 @@ enum class DeviceCategory {
 }
 
 enum class AcProtocol(val displayName: String) {
-    GREE("Gree / OEM (General, Starway, Aux-G)"),
-    MIDEA("Midea / OEM (Carrier, Hisense, Tornado)"),
-    AUX("AUX / Chigo / Local OEM"),
+    MIDEA("Midea / Fitco (RG10B)"),
+    AUX("AUX / Fitco (YKR-H)"),
+    HISENSE("Hisense / Kelon / Fitco (DG11J1)"),
+    TCL("TCL / OEM (TCL112)"),
+    GREE("Gree / General / Starway"),
     HAIER("Haier / Denka / Fresh"),
     LG("LG"),
     SAMSUNG("Samsung"),
@@ -48,10 +50,14 @@ data class OnlineIrButton(
 
 object RemoteCatalog {
     val acBrands = listOf(
+        BrandProfile("ac_fitco_midea", "Fitco (Midea RG10B)", DeviceCategory.AC, AcProtocol.MIDEA),
+        BrandProfile("ac_fitco_aux", "Fitco (AUX YKR-H)", DeviceCategory.AC, AcProtocol.AUX),
+        BrandProfile("ac_fitco_hisense", "Fitco (Hisense DG11J1)", DeviceCategory.AC, AcProtocol.HISENSE),
+        BrandProfile("ac_tcl", "TCL", DeviceCategory.AC, AcProtocol.TCL),
         BrandProfile("ac_gree", "Gree (گري)", DeviceCategory.AC, AcProtocol.GREE),
         BrandProfile("ac_midea", "Midea (ميديا)", DeviceCategory.AC, AcProtocol.MIDEA),
-        BrandProfile("ac_aux", "AUX / Chigo (أوكس / تشيغو)", DeviceCategory.AC, AcProtocol.AUX),
-        BrandProfile("ac_haier", "Haier / General OEM (هاير / جنرال)", DeviceCategory.AC, AcProtocol.HAIER),
+        BrandProfile("ac_aux", "AUX / Chigo (أوكس)", DeviceCategory.AC, AcProtocol.AUX),
+        BrandProfile("ac_haier", "Haier / General OEM (هاير)", DeviceCategory.AC, AcProtocol.HAIER),
         BrandProfile("ac_lg", "LG", DeviceCategory.AC, AcProtocol.LG),
         BrandProfile("ac_samsung", "Samsung", DeviceCategory.AC, AcProtocol.SAMSUNG),
         BrandProfile("ac_daikin", "Daikin", DeviceCategory.AC, AcProtocol.DAIKIN)
